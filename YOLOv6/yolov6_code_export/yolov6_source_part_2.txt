@@ -1,0 +1,2945 @@
+--- START OF FILE | Relative Path: configs\mbla\yolov6l_mbla.py ---
+
+# YOLOv6l model
+model = dict(
+    type='YOLOv6l_mbla',
+    pretrained=None,
+    depth_multiple=0.5,
+    width_multiple=1.0,
+    backbone=dict(
+        type='CSPBepBackbone',
+        num_repeats=[1, 4, 8, 8, 4],
+        out_channels=[64, 128, 256, 512, 1024],
+        csp_e=float(1)/2,
+        fuse_P2=True,
+        stage_block_type="MBLABlock",
+        ),
+    neck=dict(
+        type='CSPRepBiFPANNeck',
+        num_repeats=[8, 8, 8, 8],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        csp_e=float(1)/2,
+        stage_block_type="MBLABlock",
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=3,
+        anchors_init=[[10,13, 19,19, 33,23],
+                      [30,61, 59,59, 59,119],
+                      [116,90, 185,185, 373,326]],
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=True,
+        reg_max=16, #if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 2.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver=dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.01,
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.9,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.1,
+)
+
+training_mode = "conv_silu"
+
+
+--- END OF FILE | Relative Path: configs\mbla\yolov6l_mbla.py ---
+
+--- START OF FILE | Relative Path: configs\mbla\yolov6l_mbla_finetune.py ---
+
+# YOLOv6l model
+model = dict(
+    type='YOLOv6l_mbla',
+    pretrained=None,
+    depth_multiple=0.5,
+    width_multiple=1.0,
+    backbone=dict(
+        type='CSPBepBackbone',
+        num_repeats=[1, 4, 8, 8, 4],
+        out_channels=[64, 128, 256, 512, 1024],
+        csp_e=float(1)/2,
+        fuse_P2=True,
+        stage_block_type="MBLABlock",
+        ),
+    neck=dict(
+        type='CSPRepBiFPANNeck',
+        num_repeats=[8, 8, 8, 8],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        csp_e=float(1)/2,
+        stage_block_type="MBLABlock",
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=3,
+        anchors_init=[[10,13, 19,19, 33,23],
+                      [30,61, 59,59, 59,119],
+                      [116,90, 185,185, 373,326]],
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=True,
+        reg_max=16, #if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 2.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver=dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.0032,
+    lrf=0.12,
+    momentum=0.843,
+    weight_decay=0.00036,
+    warmup_epochs=2.0,
+    warmup_momentum=0.5,
+    warmup_bias_lr=0.05
+)
+
+data_aug = dict(
+    hsv_h=0.0138,
+    hsv_s=0.664,
+    hsv_v=0.464,
+    degrees=0.373,
+    translate=0.245,
+    scale=0.898,
+    shear=0.602,
+    flipud=0.00856,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.243,
+)
+
+training_mode = "conv_silu"
+
+
+--- END OF FILE | Relative Path: configs\mbla\yolov6l_mbla_finetune.py ---
+
+--- START OF FILE | Relative Path: configs\mbla\yolov6m_mbla.py ---
+
+# YOLOv6l model
+model = dict(
+    type='YOLOv6m_mbla',
+    pretrained=None,
+    depth_multiple=0.5,
+    width_multiple=0.75,
+    backbone=dict(
+        type='CSPBepBackbone',
+        num_repeats=[1, 4, 8, 8, 4],
+        out_channels=[64, 128, 256, 512, 1024],
+        csp_e=float(1)/2,
+        fuse_P2=True,
+        stage_block_type="MBLABlock",
+        ),
+    neck=dict(
+        type='CSPRepBiFPANNeck',
+        num_repeats=[8, 8, 8, 8],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        csp_e=float(1)/2,
+        stage_block_type="MBLABlock",
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=3,
+        anchors_init=[[10,13, 19,19, 33,23],
+                      [30,61, 59,59, 59,119],
+                      [116,90, 185,185, 373,326]],
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=True,
+        reg_max=16, #if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 2.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver=dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.01,
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.9,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.1,
+)
+
+training_mode = "conv_silu"
+
+
+--- END OF FILE | Relative Path: configs\mbla\yolov6m_mbla.py ---
+
+--- START OF FILE | Relative Path: configs\mbla\yolov6m_mbla_finetune.py ---
+
+# YOLOv6l model
+model = dict(
+    type='YOLOv6m_mbla',
+    pretrained=None,
+    depth_multiple=0.5,
+    width_multiple=0.75,
+    backbone=dict(
+        type='CSPBepBackbone',
+        num_repeats=[1, 4, 8, 8, 4],
+        out_channels=[64, 128, 256, 512, 1024],
+        csp_e=float(1)/2,
+        fuse_P2=True,
+        stage_block_type="MBLABlock",
+        ),
+    neck=dict(
+        type='CSPRepBiFPANNeck',
+        num_repeats=[8, 8, 8, 8],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        csp_e=float(1)/2,
+        stage_block_type="MBLABlock",
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=3,
+        anchors_init=[[10,13, 19,19, 33,23],
+                      [30,61, 59,59, 59,119],
+                      [116,90, 185,185, 373,326]],
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=True,
+        reg_max=16, #if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 2.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver=dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.0032,
+    lrf=0.12,
+    momentum=0.843,
+    weight_decay=0.00036,
+    warmup_epochs=2.0,
+    warmup_momentum=0.5,
+    warmup_bias_lr=0.05
+)
+
+data_aug = dict(
+    hsv_h=0.0138,
+    hsv_s=0.664,
+    hsv_v=0.464,
+    degrees=0.373,
+    translate=0.245,
+    scale=0.898,
+    shear=0.602,
+    flipud=0.00856,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.243,
+)
+
+training_mode = "conv_silu"
+
+
+--- END OF FILE | Relative Path: configs\mbla\yolov6m_mbla_finetune.py ---
+
+--- START OF FILE | Relative Path: configs\mbla\yolov6s_mbla.py ---
+
+# YOLOv6l model
+model = dict(
+    type='YOLOv6s_mbla',
+    pretrained=None,
+    depth_multiple=0.5,
+    width_multiple=0.5,
+    backbone=dict(
+        type='CSPBepBackbone',
+        num_repeats=[1, 4, 8, 8, 4],
+        out_channels=[64, 128, 256, 512, 1024],
+        csp_e=float(1)/2,
+        fuse_P2=True,
+        stage_block_type="MBLABlock",
+        ),
+    neck=dict(
+        type='CSPRepBiFPANNeck',
+        num_repeats=[8, 8, 8, 8],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        csp_e=float(1)/2,
+        stage_block_type="MBLABlock",
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=3,
+        anchors_init=[[10,13, 19,19, 33,23],
+                      [30,61, 59,59, 59,119],
+                      [116,90, 185,185, 373,326]],
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=True,
+        reg_max=16, #if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 2.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver=dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.01,
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.9,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.1,
+)
+
+training_mode = "conv_silu"
+
+
+--- END OF FILE | Relative Path: configs\mbla\yolov6s_mbla.py ---
+
+--- START OF FILE | Relative Path: configs\mbla\yolov6s_mbla_finetune.py ---
+
+# YOLOv6l model
+model = dict(
+    type='YOLOv6s_mbla',
+    pretrained=None,
+    depth_multiple=0.5,
+    width_multiple=0.5,
+    backbone=dict(
+        type='CSPBepBackbone',
+        num_repeats=[1, 4, 8, 8, 4],
+        out_channels=[64, 128, 256, 512, 1024],
+        csp_e=float(1)/2,
+        fuse_P2=True,
+        stage_block_type="MBLABlock",
+        ),
+    neck=dict(
+        type='CSPRepBiFPANNeck',
+        num_repeats=[8, 8, 8, 8],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        csp_e=float(1)/2,
+        stage_block_type="MBLABlock",
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=3,
+        anchors_init=[[10,13, 19,19, 33,23],
+                      [30,61, 59,59, 59,119],
+                      [116,90, 185,185, 373,326]],
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=True,
+        reg_max=16, #if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 2.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver=dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.0032,
+    lrf=0.12,
+    momentum=0.843,
+    weight_decay=0.00036,
+    warmup_epochs=2.0,
+    warmup_momentum=0.5,
+    warmup_bias_lr=0.05
+)
+
+data_aug = dict(
+    hsv_h=0.0138,
+    hsv_s=0.664,
+    hsv_v=0.464,
+    degrees=0.373,
+    translate=0.245,
+    scale=0.898,
+    shear=0.602,
+    flipud=0.00856,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.243,
+)
+
+training_mode = "conv_silu"
+
+
+--- END OF FILE | Relative Path: configs\mbla\yolov6s_mbla_finetune.py ---
+
+--- START OF FILE | Relative Path: configs\mbla\yolov6x_mbla.py ---
+
+# YOLOv6l model
+model = dict(
+    type='YOLOv6x_mbla',
+    pretrained=None,
+    depth_multiple=1.0,
+    width_multiple=1.0,
+    backbone=dict(
+        type='CSPBepBackbone',
+        num_repeats=[1, 4, 8, 8, 4],
+        out_channels=[64, 128, 256, 512, 1024],
+        csp_e=float(1)/2,
+        fuse_P2=True,
+        stage_block_type="MBLABlock",
+        ),
+    neck=dict(
+        type='CSPRepBiFPANNeck',
+        num_repeats=[8, 8, 8, 8],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        csp_e=float(1)/2,
+        stage_block_type="MBLABlock",
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=3,
+        anchors_init=[[10,13, 19,19, 33,23],
+                      [30,61, 59,59, 59,119],
+                      [116,90, 185,185, 373,326]],
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=True,
+        reg_max=16, #if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 2.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver=dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.01,
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.9,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.1,
+)
+
+training_mode = "conv_silu"
+
+
+--- END OF FILE | Relative Path: configs\mbla\yolov6x_mbla.py ---
+
+--- START OF FILE | Relative Path: configs\mbla\yolov6x_mbla_finetune.py ---
+
+# YOLOv6l model
+model = dict(
+    type='YOLOv6x_mbla',
+    pretrained=None,
+    depth_multiple=1.0,
+    width_multiple=1.0,
+    backbone=dict(
+        type='CSPBepBackbone',
+        num_repeats=[1, 4, 8, 8, 4],
+        out_channels=[64, 128, 256, 512, 1024],
+        csp_e=float(1)/2,
+        fuse_P2=True,
+        stage_block_type="MBLABlock",
+        ),
+    neck=dict(
+        type='CSPRepBiFPANNeck',
+        num_repeats=[8, 8, 8, 8],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        csp_e=float(1)/2,
+        stage_block_type="MBLABlock",
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=3,
+        anchors_init=[[10,13, 19,19, 33,23],
+                      [30,61, 59,59, 59,119],
+                      [116,90, 185,185, 373,326]],
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=True,
+        reg_max=16, #if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 2.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver=dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.0032,
+    lrf=0.12,
+    momentum=0.843,
+    weight_decay=0.00036,
+    warmup_epochs=2.0,
+    warmup_momentum=0.5,
+    warmup_bias_lr=0.05
+)
+
+data_aug = dict(
+    hsv_h=0.0138,
+    hsv_s=0.664,
+    hsv_v=0.464,
+    degrees=0.373,
+    translate=0.245,
+    scale=0.898,
+    shear=0.602,
+    flipud=0.00856,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.243,
+)
+
+training_mode = "conv_silu"
+
+
+--- END OF FILE | Relative Path: configs\mbla\yolov6x_mbla_finetune.py ---
+
+--- START OF FILE | Relative Path: configs\qarepvgg\README.md ---
+
+## YOLOv6 base model
+
+English | [简体中文](./README_cn.md)
+
+### Features
+
+- This is a RepOpt-version implementation of YOLOv6 according to [QARepVGG](https://arxiv.org/abs/2212.01593).
+
+- The QARep version models possess slightly lower float accuracy on COCO than the RepVGG version models, but achieve highly improved quantized accuracy.
+
+- The INT8 accuracies listed were obtained using a simple PTQ process, as implemented in the [`onnx_to_trt.py`](../../deploy/TensorRT/onnx_to_trt.py) script. However, higher accuracies could be achieved using Quantization-Aware Training (QAT) due to the specific architecture design of the QARepVGG model.
+
+### Performance
+
+| Model                                                         | Size | Float<br/>mAP<sup>val<br/>0.5:0.95 | INT8<br/>mAP<sup>val<br/>0.5:0.95 | Speed<sup>T4<br/>trt fp16 b32 <br/>(fps) | Speed<sup>T4<br/>trt int8 b32 <br/>(fps) | Params<br/><sup> (M) | FLOPs<br/><sup> (G) |
+| :----------------------------------------------------------- | -------- | :----------------------- | -------------------------------------- | --------------------------------------- | -------------------- | ------------------- | -------------------- |
+| [**YOLOv6-N**](https://github.com/meituan/YOLOv6/releases/download/0.3.0/yolov6n.pt) | 640      | 37.5            | 34.3                                    | 1286                                   | 1773                  |4.7                  | 11.4                |
+| [**YOLOv6-N-qa**](https://github.com/meituan/YOLOv6/releases/download/0.3.0/yolov6n_qa.pt) | 640      | 37.1            | 36.4                                    | 1286                                     | 1773                 | 4.7                  | 11.4             |
+| [**YOLOv6-S**](https://github.com/meituan/YOLOv6/releases/download/0.3.0/yolov6s.pt) | 640      | 45.0         | 41.3                                    | 513                                     | 1117                 | 18.5                 | 45.3                 |
+| [**YOLOv6-S-qa**](https://github.com/meituan/YOLOv6/releases/download/0.3.0/yolov6s_qa.pt) | 640      | 44.7         | 44.0                                    | 513                                     | 1117                 | 18.5                 | 45.3                  |
+| [**YOLOv6-M**](https://github.com/meituan/YOLOv6/releases/download/0.3.0/yolov6m.pt) | 640      | 50.0         | 48.1                                    | 250                                     | 439                 | 34.9                 | 85.8                 |
+| [**YOLOv6-M-qa**](https://github.com/meituan/YOLOv6/releases/download/0.3.0/yolov6m_qa.pt) | 640      | 49.7         | 49.4                                    | 250                                     | 439                 | 34.9                 | 85.8                 |
+
+- Speed is tested with TensorRT 8.4 on T4.
+- We have not conducted experiments on the YOLOv6-L model since it does not use the RepVGG architecture.
+- The processes of model training, evaluation, and inference are the same as the original ones. For details, please refer to [this README](https://github.com/meituan/YOLOv6#quick-start).
+
+
+--- END OF FILE | Relative Path: configs\qarepvgg\README.md ---
+
+--- START OF FILE | Relative Path: configs\qarepvgg\yolov6m_qa.py ---
+
+# YOLOv6m model
+model = dict(
+    type='YOLOv6m',
+    pretrained=None,
+    depth_multiple=0.60,
+    width_multiple=0.75,
+    backbone=dict(
+        type='CSPBepBackbone',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        csp_e=float(2)/3,
+        fuse_P2=True,
+        ),
+    neck=dict(
+        type='CSPRepBiFPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        csp_e=float(2)/3,
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=3,
+        anchors_init=[[10,13, 19,19, 33,23],
+                      [30,61, 59,59, 59,119],
+                      [116,90, 185,185, 373,326]],
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=True,
+        reg_max=16, #if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 0.8,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver=dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.01,
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.9,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.1,
+)
+
+training_mode='qarepvggv2'
+
+
+--- END OF FILE | Relative Path: configs\qarepvgg\yolov6m_qa.py ---
+
+--- START OF FILE | Relative Path: configs\qarepvgg\yolov6n_qa.py ---
+
+# YOLOv6s model
+model = dict(
+    type='YOLOv6n',
+    pretrained=None,
+    depth_multiple=0.33,
+    width_multiple=0.25,
+    backbone=dict(
+        type='EfficientRep',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        fuse_P2=True,
+        cspsppf=True,
+        ),
+    neck=dict(
+        type='RepBiFPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=3,
+        anchors_init=[[10,13, 19,19, 33,23],
+                      [30,61, 59,59, 59,119],
+                      [116,90, 185,185, 373,326]],
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='siou',
+        use_dfl=False, # set to True if you want to further train with distillation
+        reg_max=0, # set to 16 if you want to further train with distillation
+        distill_weight={
+            'class': 1.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.02,
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+training_mode='qarepvggv2'
+
+
+--- END OF FILE | Relative Path: configs\qarepvgg\yolov6n_qa.py ---
+
+--- START OF FILE | Relative Path: configs\qarepvgg\yolov6s_qa.py ---
+
+# YOLOv6s model
+model = dict(
+    type='YOLOv6s',
+    pretrained=None,
+    depth_multiple=0.33,
+    width_multiple=0.50,
+    backbone=dict(
+        type='EfficientRep',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        fuse_P2=True,
+        cspsppf=True,
+        ),
+    neck=dict(
+        type='RepBiFPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=3,
+        anchors_init=[[10,13, 19,19, 33,23],
+                      [30,61, 59,59, 59,119],
+                      [116,90, 185,185, 373,326]],
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=False, # set to True if you want to further train with distillation
+        reg_max=0, # set to 16 if you want to further train with distillation
+        distill_weight={
+            'class': 1.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.01,
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+
+training_mode='qarepvggv2'
+
+
+--- END OF FILE | Relative Path: configs\qarepvgg\yolov6s_qa.py ---
+
+--- START OF FILE | Relative Path: configs\repopt\yolov6n_hs.py ---
+
+# YOLOv6n model
+model = dict(
+    type='YOLOv6n',
+    pretrained=None,
+    depth_multiple=0.33,
+    width_multiple=0.25,
+    backbone=dict(
+        type='EfficientRep',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        ),
+    neck=dict(
+        type='RepPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=1,
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0 #if use_dfl is False, please set reg_max to 0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.02, #0.01 # 0.02
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+
+# Choose Rep-block by the training Mode, choices=["repvgg", "hyper-search", "repopt"]
+training_mode='hyper_search'
+
+
+--- END OF FILE | Relative Path: configs\repopt\yolov6n_hs.py ---
+
+--- START OF FILE | Relative Path: configs\repopt\yolov6n_opt.py ---
+
+# YOLOv6n model
+model = dict(
+    type='YOLOv6n',
+    pretrained=None,
+    scales='../yolov6_assert/v6n_v2_scale_last.pt',
+    depth_multiple=0.33,
+    width_multiple=0.25,
+    backbone=dict(
+        type='EfficientRep',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        ),
+    neck=dict(
+        type='RepPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=1,
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0 #if use_dfl is False, please set reg_max to 0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.02, #0.01 # 0.02
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+# Choose Rep-block by the training Mode, choices=["repvgg", "hyper-search", "repopt"]
+training_mode='repopt'
+
+
+--- END OF FILE | Relative Path: configs\repopt\yolov6n_opt.py ---
+
+--- START OF FILE | Relative Path: configs\repopt\yolov6n_opt_qat.py ---
+
+# YOLOv6n model
+model = dict(
+    type='YOLOv6n',
+    pretrained='./assets/v6s_n.pt',
+    scales='./assets/v6n_v2_scale_last.pt',
+    depth_multiple=0.33,
+    width_multiple=0.25,
+    backbone=dict(
+        type='EfficientRep',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        ),
+    neck=dict(
+        type='RepPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=1,
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0, #if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 1.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.00001, #0.01 # 0.02
+    lrf=0.001,
+    momentum=0.937,
+    weight_decay=0.00005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+
+ptq = dict(
+    num_bits = 8,
+    calib_batches = 4,
+    # 'max', 'histogram'
+    calib_method = 'max',
+    # 'entropy', 'percentile', 'mse'
+    histogram_amax_method='entropy',
+    histogram_amax_percentile=99.99,
+    calib_output_path='./',
+    sensitive_layers_skip=False,
+    sensitive_layers_list=[],
+)
+
+qat = dict(
+    calib_pt = './assets/v6s_n_calib_max.pt',
+    sensitive_layers_skip = False,
+    sensitive_layers_list=[],
+)
+# Choose Rep-block by the training Mode, choices=["repvgg", "hyper-search", "repopt"]
+training_mode='repopt'
+
+
+--- END OF FILE | Relative Path: configs\repopt\yolov6n_opt_qat.py ---
+
+--- START OF FILE | Relative Path: configs\repopt\yolov6s_hs.py ---
+
+# YOLOv6s model
+model = dict(
+    type='YOLOv6s',
+    pretrained=None,
+    depth_multiple=0.33,
+    width_multiple=0.50,
+    backbone=dict(
+        type='EfficientRep',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        ),
+    neck=dict(
+        type='RepPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=1,
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=False,
+        reg_max=0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.01,
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+
+# Choose Rep-block by the training Mode, choices=["repvgg", "hyper-search", "repopt"]
+training_mode='hyper_search'
+
+
+--- END OF FILE | Relative Path: configs\repopt\yolov6s_hs.py ---
+
+--- START OF FILE | Relative Path: configs\repopt\yolov6s_opt.py ---
+
+# YOLOv6s model
+model = dict(
+    type='YOLOv6s',
+    pretrained=None,
+    scales='../yolov6_assert/v6s_v2_scale.pt',
+    depth_multiple=0.33,
+    width_multiple=0.50,
+    backbone=dict(
+        type='EfficientRep',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        ),
+    neck=dict(
+        type='RepPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=1,
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='giou',
+        use_dfl=False,
+        reg_max=0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.01,
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+
+# Choose Rep-block by the training Mode, choices=["repvgg", "hyper-search", "repopt"]
+training_mode='repopt'
+
+
+--- END OF FILE | Relative Path: configs\repopt\yolov6s_opt.py ---
+
+--- START OF FILE | Relative Path: configs\repopt\yolov6s_opt_qat.py ---
+
+# YOLOv6s model
+model = dict(
+    type='YOLOv6s',
+    pretrained='./assets/yolov6s_v2_reopt_43.1.pt',
+    scales='./assets/yolov6s_v2_scale.pt',
+    depth_multiple=0.33,
+    width_multiple=0.50,
+    backbone=dict(
+        type='EfficientRep',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        ),
+    neck=dict(
+        type='RepPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=1,
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type = 'giou',
+        use_dfl = False,
+        reg_max = 0,  # if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 1.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.00001,
+    lrf=0.001,
+    momentum=0.937,
+    weight_decay=0.00005,
+    warmup_epochs=3,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+
+ptq = dict(
+    num_bits = 8,
+    calib_batches = 4,
+    # 'max', 'histogram'
+    calib_method = 'histogram',
+    # 'entropy', 'percentile', 'mse'
+    histogram_amax_method='entropy',
+    histogram_amax_percentile=99.99,
+    calib_output_path='./',
+    sensitive_layers_skip=False,
+    sensitive_layers_list=['detect.stems.0.conv',
+                           'detect.stems.1.conv',
+                           'detect.stems.2.conv',
+                           'detect.cls_convs.0.conv',
+                           'detect.cls_convs.1.conv',
+                           'detect.cls_convs.2.conv',
+                           'detect.reg_convs.0.conv',
+                           'detect.reg_convs.1.conv',
+                           'detect.reg_convs.2.conv',
+                           'detect.cls_preds.0',
+                           'detect.cls_preds.1',
+                           'detect.cls_preds.2',
+                           'detect.reg_preds.0',
+                           'detect.reg_preds.1',
+                           'detect.reg_preds.2',
+                           ],
+)
+
+qat = dict(
+    calib_pt = './assets/yolov6s_v2_reopt_43.1_calib_histogram.pt',
+    sensitive_layers_skip = False,
+    sensitive_layers_list=['detect.stems.0.conv',
+                           'detect.stems.1.conv',
+                           'detect.stems.2.conv',
+                           'detect.cls_convs.0.conv',
+                           'detect.cls_convs.1.conv',
+                           'detect.cls_convs.2.conv',
+                           'detect.reg_convs.0.conv',
+                           'detect.reg_convs.1.conv',
+                           'detect.reg_convs.2.conv',
+                           'detect.cls_preds.0',
+                           'detect.cls_preds.1',
+                           'detect.cls_preds.2',
+                           'detect.reg_preds.0',
+                           'detect.reg_preds.1',
+                           'detect.reg_preds.2',
+                           ],
+)
+
+# Choose Rep-block by the training Mode, choices=["repvgg", "hyper-search", "repopt"]
+training_mode='repopt'
+
+
+--- END OF FILE | Relative Path: configs\repopt\yolov6s_opt_qat.py ---
+
+--- START OF FILE | Relative Path: configs\repopt\yolov6_tiny_hs.py ---
+
+# YOLOv6t model
+model = dict(
+    type='YOLOv6t',
+    pretrained=None,
+    depth_multiple=0.33,
+    width_multiple=0.375,
+    backbone=dict(
+        type='EfficientRep',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        ),
+    neck=dict(
+        type='RepPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=1,
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0 #if use_dfl is False, please set reg_max to 0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.01,
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+
+# Choose Rep-block by the training Mode, choices=["repvgg", "hyper-search", "repopt"]
+training_mode='hyper_search'
+
+
+--- END OF FILE | Relative Path: configs\repopt\yolov6_tiny_hs.py ---
+
+--- START OF FILE | Relative Path: configs\repopt\yolov6_tiny_opt.py ---
+
+# YOLOv6t model
+model = dict(
+    type='YOLOv6t',
+    pretrained=None,
+    scales='../yolov6_assert/v6t_v2_scale_last.pt',
+    depth_multiple=0.33,
+    width_multiple=0.375,
+    backbone=dict(
+        type='EfficientRep',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        ),
+    neck=dict(
+        type='RepPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=1,
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0 #if use_dfl is False, please set reg_max to 0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.01,
+    lrf=0.01,
+    momentum=0.937,
+    weight_decay=0.0005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+# Choose Rep-block by the training Mode, choices=["repvgg", "hyper-search", "repopt"]
+training_mode='repopt'
+
+
+--- END OF FILE | Relative Path: configs\repopt\yolov6_tiny_opt.py ---
+
+--- START OF FILE | Relative Path: configs\repopt\yolov6_tiny_opt_qat.py ---
+
+# YOLOv6t model
+model = dict(
+    type='YOLOv6t',
+    pretrained='./assets/v6s_t.pt',
+    scales='./assets/v6t_v2_scale_last.pt',
+    depth_multiple=0.33,
+    width_multiple=0.375,
+    backbone=dict(
+        type='EfficientRep',
+        num_repeats=[1, 6, 12, 18, 6],
+        out_channels=[64, 128, 256, 512, 1024],
+        ),
+    neck=dict(
+        type='RepPANNeck',
+        num_repeats=[12, 12, 12, 12],
+        out_channels=[256, 128, 128, 256, 256, 512],
+        ),
+    head=dict(
+        type='EffiDeHead',
+        in_channels=[128, 256, 512],
+        num_layers=3,
+        begin_indices=24,
+        anchors=1,
+        out_indices=[17, 20, 23],
+        strides=[8, 16, 32],
+        atss_warmup_epoch=0,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0, #if use_dfl is False, please set reg_max to 0
+        distill_weight={
+            'class': 1.0,
+            'dfl': 1.0,
+        },
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.00001,
+    lrf=0.001,
+    momentum=0.937,
+    weight_decay=0.00005,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+
+ptq = dict(
+    num_bits = 8,
+    calib_batches = 4,
+    # 'max', 'histogram'
+    calib_method = 'max',
+    # 'entropy', 'percentile', 'mse'
+    histogram_amax_method='entropy',
+    histogram_amax_percentile=99.99,
+    calib_output_path='./',
+    sensitive_layers_skip=False,
+    sensitive_layers_list=[],
+)
+
+qat = dict(
+    calib_pt = './assets/v6s_t_calib_max.pt',
+    sensitive_layers_skip = False,
+    sensitive_layers_list=[],
+)
+
+# Choose Rep-block by the training Mode, choices=["repvgg", "hyper-search", "repopt"]
+training_mode='repopt'
+
+
+--- END OF FILE | Relative Path: configs\repopt\yolov6_tiny_opt_qat.py ---
+
+--- START OF FILE | Relative Path: configs\yolov6_lite\README.md ---
+
+## YOLOv6Lite model
+
+English | [简体中文](./README_cn.md)
+
+## Mobile Benchmark
+| Model | Size | mAP<sup>val<br/>0.5:0.95 | sm8350<br/><sup>(ms) | mt6853<br/><sup>(ms) | sdm660<br/><sup>(ms) |Params<br/><sup> (M) |   FLOPs<br/><sup> (G) |
+| :----------------------------------------------------------- | ---- | -------------------- | -------------------- | -------------------- | -------------------- | -------------------- | -------------------- |
+| [**YOLOv6Lite-S**](https://github.com/meituan/YOLOv6/releases/download/0.4.0/yolov6lite_s.pt) | 320*320 | 22.4                     | 7.99                     | 11.99                     | 41.86                     | 0.55                     | 0.56                     |
+| [**YOLOv6Lite-M**](https://github.com/meituan/YOLOv6/releases/download/0.4.0/yolov6lite_m.pt) | 320*320 | 25.1                     | 9.08                     | 13.27                     | 47.95                     | 0.79                     | 0.67                     |
+| [**YOLOv6Lite-L**](https://github.com/meituan/YOLOv6/releases/download/0.4.0/yolov6lite_l.pt) | 320*320 | 28.0                     | 11.37                     | 16.20                     | 61.40                     | 1.09                     | 0.87                     |
+| [**YOLOv6Lite-L**](https://github.com/meituan/YOLOv6/releases/download/0.4.0/yolov6lite_l.pt) | 320*192 | 25.0                     | 7.02                     | 9.66                     | 36.13                     | 1.09                     | 0.52                     |
+| [**YOLOv6Lite-L**](https://github.com/meituan/YOLOv6/releases/download/0.4.0/yolov6lite_l.pt) | 224*128 | 18.9                     | 3.63                     | 4.99                     | 17.76                     | 1.09                     | 0.24                     |
+
+<details open>
+<summary>Table Notes</summary>
+
+- From the perspective of model size and input image ratio, we have built a series of models on the mobile terminal to facilitate flexible applications in different scenarios.
+- All checkpoints are trained with 400 epochs without distillation.
+- Results of the mAP and speed are evaluated on [COCO val2017](https://cocodataset.org/#download) dataset, and the input resolution is the Size in the table.
+- Speed is tested on MNN 2.3.0 AArch64 with 2 threads by arm82 acceleration. The inference warm-up is performed 10 times, and the cycle is performed 100 times.
+- Qualcomm 888(sm8350), Dimensity 720(mt6853) and Qualcomm 660(sdm660) correspond to chips with different performances at the high, middle and low end respectively, which can be used as a reference for model capabilities under different chips.
+- Refer to [Test NCNN Speed](./docs/Test_NCNN_speed.md) tutorial to reproduce the NCNN speed results of YOLOv6Lite.
+
+
+--- END OF FILE | Relative Path: configs\yolov6_lite\README.md ---
+
+--- START OF FILE | Relative Path: configs\yolov6_lite\README_cn.md ---
+
+## YOLOv6 轻量级模型
+
+简体中文 | [English](./README.md)
+
+## 移动端模型指标
+
+| 模型 | 输入尺寸 | mAP<sup>val<br/>0.5:0.95 | sm8350<br/><sup>(ms) | mt6853<br/><sup>(ms) | sdm660<br/><sup>(ms) |Params<br/><sup> (M) |   FLOPs<br/><sup> (G) |
+| :----------------------------------------------------------- | ---- | -------------------- | -------------------- | -------------------- | -------------------- | -------------------- | -------------------- |
+| [**YOLOv6Lite-S**](https://github.com/meituan/YOLOv6/releases/download/0.4.0/yolov6lite_s.pt) | 320*320 | 22.4                     | 7.99                     | 11.99                     | 41.86                     | 0.55                     | 0.56                     |
+| [**YOLOv6Lite-M**](https://github.com/meituan/YOLOv6/releases/download/0.4.0/yolov6lite_m.pt) | 320*320 | 25.1                     | 9.08                     | 13.27                     | 47.95                     | 0.79                     | 0.67                     |
+| [**YOLOv6Lite-L**](https://github.com/meituan/YOLOv6/releases/download/0.4.0/yolov6lite_l.pt) | 320*320 | 28.0                     | 11.37                     | 16.20                     | 61.40                     | 1.09                     | 0.87                     |
+| [**YOLOv6Lite-L**](https://github.com/meituan/YOLOv6/releases/download/0.4.0/yolov6lite_l.pt) | 320*192 | 25.0                     | 7.02                     | 9.66                     | 36.13                     | 1.09                     | 0.52                     |
+| [**YOLOv6Lite-L**](https://github.com/meituan/YOLOv6/releases/download/0.4.0/yolov6lite_l.pt) | 224*128 | 18.9                     | 3.63                     | 4.99                     | 17.76                     | 1.09                     | 0.24                     |
+
+<details open>
+<summary>表格笔记</summary>
+
+- 从模型尺寸和输入图片比例两种角度，在构建了移动端系列模型，方便不同场景下的灵活应用。
+- 所有权重都经过 400 个 epoch 的训练，并且没有使用蒸馏技术。
+-  mAP 和速度指标是在 COCO val2017 数据集上评估的，输入分辨率为表格中对应展示的。
+- 使用 MNN 2.3.0 AArch64 进行速度测试。测速时，采用2个线程，并开启arm82加速，推理预热10次，循环100次。
+- 高通888(sm8350)、天玑720(mt6853)和高通660(sdm660)分别对应高中低端不同性能的芯片，可以作为不同芯片下机型能力的参考。
+- [NCNN 速度测试](./docs/Test_NCNN_speed.md)教程可以帮助展示及复现 YOLOv6Lite 的 NCNN 速度结果。
+
+
+--- END OF FILE | Relative Path: configs\yolov6_lite\README_cn.md ---
+
+--- START OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_l.py ---
+
+# YOLOv6-lite-l model
+model = dict(
+    type='YOLOv6-lite-l',
+    pretrained=None,
+    width_multiple=1.5,
+    backbone=dict(
+        type='Lite_EffiBackbone',
+        num_repeats=[1, 3, 7, 3],
+        out_channels=[24, 32, 64, 128, 256],
+        scale_size=0.5,
+        ),
+    neck=dict(
+        type='Lite_EffiNeck',
+        in_channels=[256, 128, 64],
+        unified_channels=96
+        ),
+    head=dict(
+        type='Lite_EffideHead',
+        in_channels=[96, 96, 96, 96],
+        num_layers=4,
+        anchors=1,
+        strides=[8, 16, 32, 64],
+        atss_warmup_epoch=4,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0 #if use_dfl is False, please set reg_max to 0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.1 * 4,
+    lrf=0.01,
+    momentum=0.9,
+    weight_decay=0.00004,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+
+
+--- END OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_l.py ---
+
+--- START OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_l_finetune.py ---
+
+# YOLOv6-lite-l model
+model = dict(
+    type='YOLOv6-lite-l',
+    pretrained='weights/yolov6lite_l.pt',
+    width_multiple=1.5,
+    backbone=dict(
+        type='Lite_EffiBackbone',
+        num_repeats=[1, 3, 7, 3],
+        out_channels=[24, 32, 64, 128, 256],
+        scale_size=0.5,
+        ),
+    neck=dict(
+        type='Lite_EffiNeck',
+        in_channels=[256, 128, 64],
+        unified_channels=96
+        ),
+    head=dict(
+        type='Lite_EffideHead',
+        in_channels=[96, 96, 96, 96],
+        num_layers=4,
+        anchors=1,
+        strides=[8, 16, 32, 64],
+        atss_warmup_epoch=4,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0 #if use_dfl is False, please set reg_max to 0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.0032,
+    lrf=0.12,
+    momentum=0.843,
+    weight_decay=0.00036,
+    warmup_epochs=2.0,
+    warmup_momentum=0.5,
+    warmup_bias_lr=0.05
+)
+
+data_aug = dict(
+    hsv_h=0.0138,
+    hsv_s=0.664,
+    hsv_v=0.464,
+    degrees=0.373,
+    translate=0.245,
+    scale=0.898,
+    shear=0.602,
+    flipud=0.00856,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.243,
+)
+
+
+--- END OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_l_finetune.py ---
+
+--- START OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_m.py ---
+
+# YOLOv6-lite-m model
+model = dict(
+    type='YOLOv6-lite-m',
+    pretrained=None,
+    width_multiple=1.1,
+    backbone=dict(
+        type='Lite_EffiBackbone',
+        num_repeats=[1, 3, 7, 3],
+        out_channels=[24, 32, 64, 128, 256],
+        scale_size=0.5,
+        ),
+    neck=dict(
+        type='Lite_EffiNeck',
+        in_channels=[256, 128, 64],
+        unified_channels=96
+        ),
+    head=dict(
+        type='Lite_EffideHead',
+        in_channels=[96, 96, 96, 96],
+        num_layers=4,
+        anchors=1,
+        strides=[8, 16, 32, 64],
+        atss_warmup_epoch=4,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0 #if use_dfl is False, please set reg_max to 0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.1 * 4,
+    lrf=0.01,
+    momentum=0.9,
+    weight_decay=0.00004,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+
+
+--- END OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_m.py ---
+
+--- START OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_m_finetune.py ---
+
+# YOLOv6-lite-m model
+model = dict(
+    type='YOLOv6-lite-m',
+    pretrained='weights/yolov6lite_m.pt',
+    width_multiple=1.1,
+    backbone=dict(
+        type='Lite_EffiBackbone',
+        num_repeats=[1, 3, 7, 3],
+        out_channels=[24, 32, 64, 128, 256],
+        scale_size=0.5,
+        ),
+    neck=dict(
+        type='Lite_EffiNeck',
+        in_channels=[256, 128, 64],
+        unified_channels=96
+        ),
+    head=dict(
+        type='Lite_EffideHead',
+        in_channels=[96, 96, 96, 96],
+        num_layers=4,
+        anchors=1,
+        strides=[8, 16, 32, 64],
+        atss_warmup_epoch=4,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0 #if use_dfl is False, please set reg_max to 0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.0032,
+    lrf=0.12,
+    momentum=0.843,
+    weight_decay=0.00036,
+    warmup_epochs=2.0,
+    warmup_momentum=0.5,
+    warmup_bias_lr=0.05
+)
+
+data_aug = dict(
+    hsv_h=0.0138,
+    hsv_s=0.664,
+    hsv_v=0.464,
+    degrees=0.373,
+    translate=0.245,
+    scale=0.898,
+    shear=0.602,
+    flipud=0.00856,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.243,
+)
+
+
+--- END OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_m_finetune.py ---
+
+--- START OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_s.py ---
+
+# YOLOv6-lite-s model
+model = dict(
+    type='YOLOv6-lite-s',
+    pretrained=None,
+    width_multiple=0.7,
+    backbone=dict(
+        type='Lite_EffiBackbone',
+        num_repeats=[1, 3, 7, 3],
+        out_channels=[24, 32, 64, 128, 256],
+        scale_size=0.5,
+        ),
+    neck=dict(
+        type='Lite_EffiNeck',
+        in_channels=[256, 128, 64],
+        unified_channels=96
+        ),
+    head=dict(
+        type='Lite_EffideHead',
+        in_channels=[96, 96, 96, 96],
+        num_layers=4,
+        anchors=1,
+        strides=[8, 16, 32, 64],
+        atss_warmup_epoch=4,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0 #if use_dfl is False, please set reg_max to 0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.1 * 4,
+    lrf=0.01,
+    momentum=0.9,
+    weight_decay=0.00004,
+    warmup_epochs=3.0,
+    warmup_momentum=0.8,
+    warmup_bias_lr=0.1
+)
+
+data_aug = dict(
+    hsv_h=0.015,
+    hsv_s=0.7,
+    hsv_v=0.4,
+    degrees=0.0,
+    translate=0.1,
+    scale=0.5,
+    shear=0.0,
+    flipud=0.0,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.0,
+)
+
+
+--- END OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_s.py ---
+
+--- START OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_s_finetune.py ---
+
+# YOLOv6-lite-s model
+model = dict(
+    type='YOLOv6-lite-s',
+    pretrained='weights/yolov6lite_s.pt',
+    width_multiple=0.7,
+    backbone=dict(
+        type='Lite_EffiBackbone',
+        num_repeats=[1, 3, 7, 3],
+        out_channels=[24, 32, 64, 128, 256],
+        scale_size=0.5,
+        ),
+    neck=dict(
+        type='Lite_EffiNeck',
+        in_channels=[256, 128, 64],
+        unified_channels=96
+        ),
+    head=dict(
+        type='Lite_EffideHead',
+        in_channels=[96, 96, 96, 96],
+        num_layers=4,
+        anchors=1,
+        strides=[8, 16, 32, 64],
+        atss_warmup_epoch=4,
+        iou_type='siou',
+        use_dfl=False,
+        reg_max=0 #if use_dfl is False, please set reg_max to 0
+    )
+)
+
+solver = dict(
+    optim='SGD',
+    lr_scheduler='Cosine',
+    lr0=0.0032,
+    lrf=0.12,
+    momentum=0.843,
+    weight_decay=0.00036,
+    warmup_epochs=2.0,
+    warmup_momentum=0.5,
+    warmup_bias_lr=0.05
+)
+
+data_aug = dict(
+    hsv_h=0.0138,
+    hsv_s=0.664,
+    hsv_v=0.464,
+    degrees=0.373,
+    translate=0.245,
+    scale=0.898,
+    shear=0.602,
+    flipud=0.00856,
+    fliplr=0.5,
+    mosaic=1.0,
+    mixup=0.243,
+)
+
+
+--- END OF FILE | Relative Path: configs\yolov6_lite\yolov6_lite_s_finetune.py ---
+
+--- START OF FILE | Relative Path: data\coco.yaml ---
+
+# COCO 2017 dataset http://cocodataset.org
+
+# If you are using Windows system,
+# the dataset path should be like this:
+# train: d:\dataset\coco\images\train2017
+# because windows use "\" as separator, linux use "/" as separator.
+
+train: ../coco/images/train2017 # 118287 images
+val: ../coco/images/val2017  # 5000 images
+test: ../coco/images/test2017
+anno_path: ../coco/annotations/instances_val2017.json
+
+# number of classes
+nc: 80
+# whether it is coco dataset, only coco dataset should be set to True.
+is_coco: True
+
+# class names
+names: [ 'person', 'bicycle', 'car', 'motorcycle', 'airplane', 'bus', 'train', 'truck', 'boat', 'traffic light',
+         'fire hydrant', 'stop sign', 'parking meter', 'bench', 'bird', 'cat', 'dog', 'horse', 'sheep', 'cow',
+         'elephant', 'bear', 'zebra', 'giraffe', 'backpack', 'umbrella', 'handbag', 'tie', 'suitcase', 'frisbee',
+         'skis', 'snowboard', 'sports ball', 'kite', 'baseball bat', 'baseball glove', 'skateboard', 'surfboard',
+         'tennis racket', 'bottle', 'wine glass', 'cup', 'fork', 'knife', 'spoon', 'bowl', 'banana', 'apple',
+         'sandwich', 'orange', 'broccoli', 'carrot', 'hot dog', 'pizza', 'donut', 'cake', 'chair', 'couch',
+         'potted plant', 'bed', 'dining table', 'toilet', 'tv', 'laptop', 'mouse', 'remote', 'keyboard', 'cell phone',
+         'microwave', 'oven', 'toaster', 'sink', 'refrigerator', 'book', 'clock', 'vase', 'scissors', 'teddy bear',
+         'hair drier', 'toothbrush' ]
+
+
+--- END OF FILE | Relative Path: data\coco.yaml ---
+
+--- START OF FILE | Relative Path: data\dataset.yaml ---
+
+# Please insure that your custom_dataset are put in same parent dir with YOLOv6_DIR
+train: ../custom_dataset/images/train # train images
+val: ../custom_dataset/images/val # val images
+test: ../custom_dataset/images/test # test images (optional)
+
+# whether it is coco dataset, only coco dataset should be set to True.
+is_coco: False
+# Classes
+nc: 20  # number of classes
+names: ['aeroplane', 'bicycle', 'bird', 'boat', 'bottle', 'bus', 'car', 'cat', 'chair', 'cow', 'diningtable', 'dog',
+        'horse', 'motorbike', 'person', 'pottedplant', 'sheep', 'sofa', 'train', 'tvmonitor']  # class names
+
+
+--- END OF FILE | Relative Path: data\dataset.yaml ---
+
+--- START OF FILE | Relative Path: data\voc.yaml ---
+
+# Please insure that your custom_dataset are put in same parent dir with YOLOv6_DIR
+train: VOCdevkit/voc_07_12/images/train # train images
+val: VOCdevkit/voc_07_12/images/val # val images
+test: VOCdevkit/voc_07_12/images/val # test images (optional)
+
+# whether it is coco dataset, only coco dataset should be set to True.
+is_coco: False
+# Classes
+nc: 20  # number of classes
+names: ['aeroplane', 'bicycle', 'bird', 'boat', 'bottle', 'bus', 'car', 'cat', 'chair', 'cow', 'diningtable', 'dog',
+        'horse', 'motorbike', 'person', 'pottedplant', 'sheep', 'sofa', 'train', 'tvmonitor']  # class names
+
+
+--- END OF FILE | Relative Path: data\voc.yaml ---
+
+--- START OF FILE | Relative Path: deploy\NCNN\export_torchscript.py ---
+
+#!/usr/bin/env python3
+# -*- coding:utf-8 -*-
+import argparse
+import time
+import sys
+import os
+import torch
+import torch.nn as nn
+
+ROOT = os.getcwd()
+if str(ROOT) not in sys.path:
+    sys.path.append(str(ROOT))
+
+from yolov6.models.yolo import *
+from yolov6.models.effidehead import Detect as NormDetect
+from yolov6.models.heads.effidehead_lite import Detect as LiteDetect
+from yolov6.layers.common import *
+from yolov6.utils.events import LOGGER
+from yolov6.utils.checkpoint import load_checkpoint
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--weights', type=str, default='./yolov6lite_s.pt', help='weights path')
+    parser.add_argument('--img-size', nargs='+', type=int, default=[320, 320], help='image size, the order is: height width')  # height, width
+    parser.add_argument('--batch-size', type=int, default=1, help='batch size')
+    parser.add_argument('--device', default='0', help='cuda device, i.e. 0 or 0,1,2,3 or cpu')
+    args = parser.parse_args()
+    args.img_size *= 2 if len(args.img_size) == 1 else 1  # expand
+    print(args)
+    t = time.time()
+
+    # Check device
+    cuda = args.device != 'cpu' and torch.cuda.is_available()
+    device = torch.device(f'cuda:{args.device}' if cuda else 'cpu')
+    assert not (device.type == 'cpu' and args.half), '--half only compatible with GPU export, i.e. use --device 0'
+    # Load PyTorch model
+    model = load_checkpoint(args.weights, map_location=device, inplace=True, fuse=True)  # load FP32 model
+    # Switch export mode
+    model.export = True
+    for layer in model.modules():
+        if isinstance(layer, RepVGGBlock):
+            layer.switch_to_deploy()
+        elif isinstance(layer, nn.Upsample) and not hasattr(layer, 'recompute_scale_factor'):
+            layer.recompute_scale_factor = None  # torch 1.11.0 compatibility
+    # Input
+    img = torch.zeros(args.batch_size, 3, *args.img_size).to(device)  # image size(1,3,320,192) iDetection
+
+    model.eval()
+    for k, m in model.named_modules():
+        if isinstance(m, (NormDetect, LiteDetect)):
+            m.export = True
+
+    print("===================")
+    print(model)
+    print("===================")
+
+    y = model(img)  # dry run
+
+    # TorchScript export
+    try:
+        LOGGER.info('\nStarting to export TorchScript...')
+        export_file = args.weights.replace('.pt', '.torchscript')  # filename
+        trace_model = torch.jit.trace(model, img)
+
+        trace_model.save(export_file)
+
+    except Exception as e:
+        LOGGER.info(f'TorchScript export failure: {e}')
+
+    # Finish
+    LOGGER.info('\nExport complete (%.2fs)' % (time.time() - t))
+
+
+--- END OF FILE | Relative Path: deploy\NCNN\export_torchscript.py ---
+
+--- START OF FILE | Relative Path: deploy\NCNN\infer-ncnn-model.py ---
+
+import numpy as np
+import cv2
+import argparse
+from numpy import ndarray
+from typing import List
+import math
+import ncnn
+import sys
+import os
+
+ROOT = os.getcwd()
+if str(ROOT) not in sys.path:
+    sys.path.append(str(ROOT))
+MAJOR, MINOR = map(int, cv2.__version__.split('.')[:2])
+assert MAJOR == 4
+
+
+def softmax(x: ndarray, axis: int = -1) -> ndarray:
+    e_x = np.exp(x - np.max(x, axis=axis, keepdims=True))
+    y = e_x / e_x.sum(axis=axis, keepdims=True)
+    return y
+
+
+def sigmoid(x: ndarray) -> ndarray:
+    return 1. / (1. + np.exp(-x))
+
+
+CLASS_NAMES = ('person', 'bicycle', 'car', 'motorcycle', 'airplane', 'bus',
+               'train', 'truck', 'boat', 'traffic light', 'fire hydrant',
+               'stop sign', 'parking meter', 'bench', 'bird', 'cat', 'dog',
+               'horse', 'sheep', 'cow', 'elephant', 'bear', 'zebra', 'giraffe',
+               'backpack', 'umbrella', 'handbag', 'tie', 'suitcase', 'frisbee',
+               'skis', 'snowboard', 'sports ball', 'kite', 'baseball bat',
+               'baseball glove', 'skateboard', 'surfboard', 'tennis racket',
+               'bottle', 'wine glass', 'cup', 'fork', 'knife', 'spoon', 'bowl',
+               'banana', 'apple', 'sandwich', 'orange', 'broccoli', 'carrot',
+               'hot dog', 'pizza', 'donut', 'cake', 'chair', 'couch',
+               'potted plant', 'bed', 'dining table', 'toilet', 'tv', 'laptop',
+               'mouse', 'remote', 'keyboard', 'cell phone', 'microwave',
+               'oven', 'toaster', 'sink', 'refrigerator', 'book', 'clock',
+               'vase', 'scissors', 'teddy bear', 'hair drier', 'toothbrush')
+
+CLASS_COLORS = [(220, 20, 60), (119, 11, 32), (0, 0, 142), (0, 0, 230),
+                (106, 0, 228), (0, 60, 100), (0, 80, 100), (0, 0, 70),
+                (0, 0, 192), (250, 170, 30), (100, 170, 30), (220, 220, 0),
+                (175, 116, 175), (250, 0, 30), (165, 42, 42), (255, 77, 255),
+                (0, 226, 252), (182, 182, 255), (0, 82, 0), (120, 166, 157),
+                (110, 76, 0), (174, 57, 255), (199, 100, 0), (72, 0, 118),
+                (255, 179, 240), (0, 125, 92), (209, 0, 151), (188, 208, 182),
+                (0, 220, 176), (255, 99, 164), (92, 0, 73), (133, 129, 255),
+                (78, 180, 255), (0, 228, 0), (174, 255, 243), (45, 89, 255),
+                (134, 134, 103), (145, 148, 174), (255, 208, 186),
+                (197, 226, 255), (171, 134, 1), (109, 63, 54), (207, 138, 255),
+                (151, 0, 95), (9, 80, 61), (84, 105, 51), (74, 65, 105),
+                (166, 196, 102), (208, 195, 210), (255, 109, 65),
+                (0, 143, 149), (179, 0, 194), (209, 99, 106), (5, 121, 0),
+                (227, 255, 205), (147, 186, 208), (153, 69, 1), (3, 95, 161),
+                (163, 255, 0), (119, 0, 170), (0, 182, 199), (0, 165, 120),
+                (183, 130, 88), (95, 32, 0), (130, 114, 135), (110, 129, 133),
+                (166, 74, 118), (219, 142, 185), (79, 210, 114), (178, 90, 62),
+                (65, 70, 15), (127, 167, 115), (59, 105, 106), (142, 108, 45),
+                (196, 172, 0), (95, 54, 80), (128, 76, 255), (201, 57, 1),
+                (246, 0, 122), (191, 162, 208)]
+
+MASK_COLORS = np.array([(255, 56, 56), (255, 157, 151), (255, 112, 31),
+                        (255, 178, 29), (207, 210, 49), (72, 249, 10),
+                        (146, 204, 23), (61, 219, 134), (26, 147, 52),
+                        (0, 212, 187), (44, 153, 168), (0, 194, 255),
+                        (52, 69, 147), (100, 115, 255), (0, 24, 236),
+                        (132, 56, 255), (82, 0, 133), (203, 56, 255),
+                        (255, 149, 200), (255, 55, 199)],
+                       dtype=np.uint8)
+
+CONF_THRES = 0.45
+IOU_THRES = 0.65
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('img', help='Image files')
+    parser.add_argument('param', help='NCNN param file')
+    parser.add_argument('bin', help='NCNN bin file')
+    parser.add_argument('--show', action='store_true', help='Show image result')
+    parser.add_argument(
+        '--out-dir', default='./output', help='Path to output file')
+    parser.add_argument(
+        '--img-size',
+        nargs='+',
+        type=int,
+        default=[320, 320],
+        help='Image size of height and width')
+    parser.add_argument(
+        '--max-stride',
+        type=int,
+        default=64,
+        help='Max stride of yolov6 model')
+    args = parser.parse_args()
+    assert args.max_stride in (32, 64)
+    return args
+
+
+def yolov6_decode(feats: List[ndarray],
+                  conf_thres: float,
+                  iou_thres: float,
+                  num_labels: int = 80,
+                  **kwargs):
+    proposal_boxes: List[ndarray] = []
+    proposal_scores: List[float] = []
+    proposal_labels: List[int] = []
+    for i, feat in enumerate(feats):
+        feat = np.ascontiguousarray(feat.transpose((1, 2, 0)))
+        stride = 8 << i
+        score_feat, box_feat = np.split(feat, [
+            num_labels,
+        ], -1)
+        _argmax = score_feat.argmax(-1)
+        _max = score_feat.max(-1)
+        indices = np.where(_max > conf_thres)
+        hIdx, wIdx = indices
+        num_proposal = hIdx.size
+        if not num_proposal:
+            continue
+
+        scores = _max[hIdx, wIdx]
+        boxes = box_feat[hIdx, wIdx]
+        labels = _argmax[hIdx, wIdx]
+
+        for k in range(num_proposal):
+            score = scores[k]
+            label = labels[k]
+
+            x0, y0, x1, y1 = boxes[k]
+
+            x0 = (wIdx[k] + 0.5 - x0) * stride
+            y0 = (hIdx[k] + 0.5 - y0) * stride
+            x1 = (wIdx[k] + 0.5 + x1) * stride
+            y1 = (hIdx[k] + 0.5 + y1) * stride
+
+            w = x1 - x0
+            h = y1 - y0
+
+            proposal_scores.append(float(score))
+            proposal_boxes.append(
+                np.array([x0, y0, w, h], dtype=np.float32))
+            proposal_labels.append(int(label))
+
+    if MINOR >= 7:
+        indices = cv2.dnn.NMSBoxesBatched(proposal_boxes, proposal_scores, proposal_labels, conf_thres,
+                                          iou_thres)
+    elif MINOR == 6:
+        indices = cv2.dnn.NMSBoxes(proposal_boxes, proposal_scores, conf_thres, iou_thres)
+    else:
+        indices = cv2.dnn.NMSBoxes(proposal_boxes, proposal_scores, conf_thres, iou_thres).flatten()
+
+    if not len(indices):
+        return [], [], []
+
+    nmsd_boxes: List[ndarray] = []
+    nmsd_scores: List[float] = []
+    nmsd_labels: List[int] = []
+    for idx in indices:
+        box = proposal_boxes[idx]
+        box[2:] = box[:2] + box[2:]
+        score = proposal_scores[idx]
+        label = proposal_labels[idx]
+        nmsd_boxes.append(box)
+        nmsd_scores.append(score)
+        nmsd_labels.append(label)
+    return nmsd_boxes, nmsd_scores, nmsd_labels
+
+
+def main(args: argparse.Namespace):
+    image_path = args.img
+    net_h, net_w = args.img_size
+
+    if not args.show and not os.path.exists(args.out_dir):
+        os.makedirs(args.out_dir, exist_ok=True)
+
+    net = ncnn.Net()
+    # use gpu or not
+    net.opt.use_vulkan_compute = False
+    net.opt.num_threads = 4
+    net.load_param(args.param)
+    net.load_model(args.bin)
+
+    ex = net.create_extractor()
+    img = cv2.imread(image_path)
+    draw_img = img.copy()
+    img_w = img.shape[1]
+    img_h = img.shape[0]
+
+    w = img_w
+    h = img_h
+    scale = 1.0
+    if w > h:
+        scale = float(net_w) / w
+        w = net_w
+        h = int(h * scale)
+    else:
+        scale = float(net_h) / h
+        h = net_h
+        w = int(w * scale)
+
+    mat_in = ncnn.Mat.from_pixels_resize(
+        img, ncnn.Mat.PixelType.PIXEL_BGR2RGB, img_w, img_h, w, h
+    )
+
+    wpad = (w + args.max_stride - 1) // args.max_stride * args.max_stride - w
+    hpad = (h + args.max_stride - 1) // args.max_stride * args.max_stride - h
+
+    mat_in_pad = ncnn.copy_make_border(
+        mat_in,
+        hpad // 2,
+        hpad - hpad // 2,
+        wpad // 2,
+        wpad - wpad // 2,
+        ncnn.BorderType.BORDER_CONSTANT,
+        114.0,
+    )
+
+    mat_in_pad.substract_mean_normalize([0, 0, 0], [1 / 225, 1 / 225, 1 / 225])
+
+    ex.input('in0', mat_in_pad)
+
+    ret1, mat_out1 = ex.extract("out0")  # stride 8
+    ret2, mat_out2 = ex.extract("out1")  # stride 16
+    ret3, mat_out3 = ex.extract("out2")  # stride 32
+    if args.max_stride == 64:
+        ret4, mat_out4 = ex.extract("out3")  # stride 64
+
+    outputs = [np.array(mat_out1), np.array(mat_out2), np.array(mat_out3)]
+    if args.max_stride == 64:
+        outputs.append(np.array(mat_out4))
+
+    nmsd_boxes, nmsd_scores, nmsd_labels = yolov6_decode(outputs, CONF_THRES, IOU_THRES)
+
+    for box, score, label in zip(nmsd_boxes, nmsd_scores, nmsd_labels):
+        x0, y0, x1, y1 = box
+        x0 = x0 - (wpad / 2)
+        y0 = y0 - (hpad / 2)
+        x1 = x1 - (wpad / 2)
+        y1 = y1 - (hpad / 2)
+        name = CLASS_NAMES[label]
+        box_color = CLASS_COLORS[label]
+
+        x0 = math.floor(min(max(x0 / scale, 1), img_w - 1))
+        y0 = math.floor(min(max(y0 / scale, 1), img_h - 1))
+        x1 = math.ceil(min(max(x1 / scale, 1), img_w - 1))
+        y1 = math.ceil(min(max(y1 / scale, 1), img_h - 1))
+        cv2.rectangle(draw_img, (x0, y0), (x1, y1), box_color, 2)
+        cv2.putText(draw_img, f'{name}: {score:.2f}',
+                    (x0, max(y0 - 5, 1)), cv2.FONT_HERSHEY_SIMPLEX, 0.5,
+                    (0, 255, 255), 2)
+    if args.show:
+        cv2.imshow('res', draw_img)
+        cv2.waitKey(0)
+    else:
+        cv2.imwrite(os.path.join(args.out_dir, os.path.basename(image_path)), draw_img)
+
+
+if __name__ == '__main__':
+    main(parse_args())
+
+
+--- END OF FILE | Relative Path: deploy\NCNN\infer-ncnn-model.py ---
+
+--- START OF FILE | Relative Path: deploy\NCNN\README.md ---
+
+# Export NCNN Model By PNNX with TorchScript
+
+## Export TorchScript
+
+```shell
+python ./deploy/NCNN/export_torchscript.py \
+  --weights yolov6lite_s.pt \
+  --img 320 320 \
+  --batch 1
+```
+
+#### Description of all arguments
+
+- `--weights` : The path of yolov6 model weights.
+- `--img` : Image size of model inputs.
+- `--batch` : Batch size of model inputs.
+- `--device` : Export device. Cuda device : 0 or 0,1,2,3 ... , CPU : cpu .
+
+## Export NCNN with TorchScript
+
+- Download tools from [PNNX](https://github.com/pnnx/pnnx/releases)
+- [Usage](https://github.com/triple-Mu/ncnn/blob/master/tools/pnnx/README.md)
+
+  Unzip the `pnnx-YYYYMMDD-PLANTFORM.zip` and add the `pnnx` to your `PATH` .
+
+  Then run the following command to export ncnn model :
+
+  ```shell
+  mkdir -p work_dir
+  mv yolov6lite_s.torchscript work_dir
+  cd work_dir
+  pnnx yolov6lite_s.torchscript inputshape=[1,3,320,320]f32
+  ```
+
+  You will get `yolov6lite_s.ncnn.bin` and `yolov6lite_s.ncnn.param` in `work_dir` .
+
+  If you want to try int8 quantization, you can get more information from [here](https://github.com/Tencent/ncnn/blob/master/docs/how-to-use-and-FAQ/quantized-int8-inference.md) .
+
+## Run inference with NCNN-Python
+
+```shell
+python3 deploy/NCNN/infer-ncnn-model.py \
+  data/images/image1.jpg \
+  work_dir/yolov6lite_s.ncnn.param \
+  work_dir/yolov6lite_s.ncnn.bin \
+  --img-size 320 320 \
+  --max-stride 64 \
+  --show
+```
+
+#### Description of all arguments
+
+- `img` : The path of image you want to detect.
+- `param` : The NCNN param path.
+- `bin` : The NCNN bin path.
+- `--show` : Whether to show detection resulut.
+- `--out-dir` : The output path to save detection result.
+- `--img-size` : The image height and width for model input.
+- `--max-stride` : The yolov6 lite model max stride.
+
+***Notice!***
+
+If you want to try norm yolov6 model such as `yolov6n/s/m/l`, you should add `--max-stride 32` flags .
+
+
+## Download
+
+* [YOLOv6-lite-s]()
+* [YOLOv6-lite-m]()
+* [YOLOv6-lite-l]()
+* [YOLOv6-lite-l-320x192]()
+* [YOLOv6-lite-l-224x128]()
+* [YOLOv6-n]()
+* [YOLOv6-s]()
+* [YOLOv6-m]()
+* [YOLOv6-l]()
+
+
+--- END OF FILE | Relative Path: deploy\NCNN\README.md ---
+
+--- START OF FILE | Relative Path: deploy\NCNN\Android\build.gradle ---
+
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+buildscript {
+    repositories {
+        jcenter()
+        google()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.0.0'
+    }
+}
+
+allprojects {
+    repositories {
+        jcenter()
+        google()
+    }
+}
+
+
+--- END OF FILE | Relative Path: deploy\NCNN\Android\build.gradle ---
+
+--- START OF FILE | Relative Path: deploy\NCNN\Android\gradlew ---
+
+#!/bin/sh
+
+#
+# Copyright © 2015-2021 the original authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+##############################################################################
+#
+#   Gradle start up script for POSIX generated by Gradle.
+#
+#   Important for running:
+#
+#   (1) You need a POSIX-compliant shell to run this script. If your /bin/sh is
+#       noncompliant, but you have some other compliant shell such as ksh or
+#       bash, then to run this script, type that shell name before the whole
+#       command line, like:
+#
+#           ksh Gradle
+#
+#       Busybox and similar reduced shells will NOT work, because this script
+#       requires all of these POSIX shell features:
+#         * functions;
+#         * expansions «$var», «${var}», «${var:-default}», «${var+SET}»,
+#           «${var#prefix}», «${var%suffix}», and «$( cmd )»;
+#         * compound commands having a testable exit status, especially «case»;
+#         * various built-in commands including «command», «set», and «ulimit».
+#
+#   Important for patching:
+#
+#   (2) This script targets any POSIX shell, so it avoids extensions provided
+#       by Bash, Ksh, etc; in particular arrays are avoided.
+#
+#       The "traditional" practice of packing multiple parameters into a
+#       space-separated string is a well documented source of bugs and security
+#       problems, so this is (mostly) avoided, by progressively accumulating
+#       options in "$@", and eventually passing that to Java.
+#
+#       Where the inherited environment variables (DEFAULT_JVM_OPTS, JAVA_OPTS,
+#       and GRADLE_OPTS) rely on word-splitting, this is performed explicitly;
+#       see the in-line comments for details.
+#
+#       There are tweaks for specific operating systems such as AIX, CygWin,
+#       Darwin, MinGW, and NonStop.
+#
+#   (3) This script is generated from the Groovy template
+#       https://github.com/gradle/gradle/blob/master/subprojects/plugins/src/main/resources/org/gradle/api/internal/plugins/unixStartScript.txt
+#       within the Gradle project.
+#
+#       You can find Gradle at https://github.com/gradle/gradle/.
+#
+##############################################################################
+
+# Attempt to set APP_HOME
+
+# Resolve links: $0 may be a link
+app_path=$0
+
+# Need this for daisy-chained symlinks.
+while
+    APP_HOME=${app_path%"${app_path##*/}"}  # leaves a trailing /; empty if no leading path
+    [ -h "$app_path" ]
+do
+    ls=$( ls -ld "$app_path" )
+    link=${ls#*' -> '}
+    case $link in             #(
+      /*)   app_path=$link ;; #(
+      *)    app_path=$APP_HOME$link ;;
+    esac
+done
+
+APP_HOME=$( cd "${APP_HOME:-./}" && pwd -P ) || exit
+
+APP_NAME="Gradle"
+APP_BASE_NAME=${0##*/}
+
+# Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
+DEFAULT_JVM_OPTS='"-Xmx64m" "-Xms64m"'
+
+# Use the maximum available, or set MAX_FD != -1 to use that value.
+MAX_FD=maximum
+
+warn () {
+    echo "$*"
+} >&2
+
+die () {
+    echo
+    echo "$*"
+    echo
+    exit 1
+} >&2
+
+# OS specific support (must be 'true' or 'false').
+cygwin=false
+msys=false
+darwin=false
+nonstop=false
+case "$( uname )" in                #(
+  CYGWIN* )         cygwin=true  ;; #(
+  Darwin* )         darwin=true  ;; #(
+  MSYS* | MINGW* )  msys=true    ;; #(
+  NONSTOP* )        nonstop=true ;;
+esac
+
+CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
+
+
+# Determine the Java command to use to start the JVM.
+if [ -n "$JAVA_HOME" ] ; then
+    if [ -x "$JAVA_HOME/jre/sh/java" ] ; then
+        # IBM's JDK on AIX uses strange locations for the executables
+        JAVACMD=$JAVA_HOME/jre/sh/java
+    else
+        JAVACMD=$JAVA_HOME/bin/java
+    fi
+    if [ ! -x "$JAVACMD" ] ; then
+        die "ERROR: JAVA_HOME is set to an invalid directory: $JAVA_HOME
+
+Please set the JAVA_HOME variable in your environment to match the
+location of your Java installation."
+    fi
+else
+    JAVACMD=java
+    which java >/dev/null 2>&1 || die "ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+
+Please set the JAVA_HOME variable in your environment to match the
+location of your Java installation."
+fi
+
+# Increase the maximum file descriptors if we can.
+if ! "$cygwin" && ! "$darwin" && ! "$nonstop" ; then
+    case $MAX_FD in #(
+      max*)
+        MAX_FD=$( ulimit -H -n ) ||
+            warn "Could not query maximum file descriptor limit"
+    esac
+    case $MAX_FD in  #(
+      '' | soft) :;; #(
+      *)
+        ulimit -n "$MAX_FD" ||
+            warn "Could not set maximum file descriptor limit to $MAX_FD"
+    esac
+fi
+
+# Collect all arguments for the java command, stacking in reverse order:
+#   * args from the command line
+#   * the main class name
+#   * -classpath
+#   * -D...appname settings
+#   * --module-path (only if needed)
+#   * DEFAULT_JVM_OPTS, JAVA_OPTS, and GRADLE_OPTS environment variables.
+
+# For Cygwin or MSYS, switch paths to Windows format before running java
+if "$cygwin" || "$msys" ; then
+    APP_HOME=$( cygpath --path --mixed "$APP_HOME" )
+    CLASSPATH=$( cygpath --path --mixed "$CLASSPATH" )
+
+    JAVACMD=$( cygpath --unix "$JAVACMD" )
+
+    # Now convert the arguments - kludge to limit ourselves to /bin/sh
+    for arg do
+        if
+            case $arg in                                #(
+              -*)   false ;;                            # don't mess with options #(
+              /?*)  t=${arg#/} t=/${t%%/*}              # looks like a POSIX filepath
+                    [ -e "$t" ] ;;                      #(
+              *)    false ;;
+            esac
+        then
+            arg=$( cygpath --path --ignore --mixed "$arg" )
+        fi
+        # Roll the args list around exactly as many times as the number of
+        # args, so each arg winds up back in the position where it started, but
+        # possibly modified.
+        #
+        # NB: a `for` loop captures its iteration list before it begins, so
+        # changing the positional parameters here affects neither the number of
+        # iterations, nor the values presented in `arg`.
+        shift                   # remove old arg
+        set -- "$@" "$arg"      # push replacement arg
+    done
+fi
+
+# Collect all arguments for the java command;
+#   * $DEFAULT_JVM_OPTS, $JAVA_OPTS, and $GRADLE_OPTS can contain fragments of
+#     shell script including quotes and variable substitutions, so put them in
+#     double quotes to make sure that they get re-expanded; and
+#   * put everything else in single quotes, so that it's not re-expanded.
+
+set -- \
+        "-Dorg.gradle.appname=$APP_BASE_NAME" \
+        -classpath "$CLASSPATH" \
+        org.gradle.wrapper.GradleWrapperMain \
+        "$@"
+
+# Use "xargs" to parse quoted args.
+#
+# With -n1 it outputs one arg per line, with the quotes and backslashes removed.
+#
+# In Bash we could simply go:
+#
+#   readarray ARGS < <( xargs -n1 <<<"$var" ) &&
+#   set -- "${ARGS[@]}" "$@"
+#
+# but POSIX shell has neither arrays nor command substitution, so instead we
+# post-process each arg (as a line of input to sed) to backslash-escape any
+# character that might be a shell metacharacter, then use eval to reverse
+# that process (while maintaining the separation between arguments), and wrap
+# the whole thing up as a single "set" statement.
+#
+# This will of course break if any of these variables contains a newline or
+# an unmatched quote.
+#
+
+eval "set -- $(
+        printf '%s\n' "$DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS" |
+        xargs -n1 |
+        sed ' s~[^-[:alnum:]+,./:=@_]~\\&~g; ' |
+        tr '\n' ' '
+    )" '"$@"'
+
+exec "$JAVACMD" "$@"
+
+
+--- END OF FILE | Relative Path: deploy\NCNN\Android\gradlew ---
+
+--- START OF FILE | Relative Path: deploy\NCNN\Android\gradlew.bat ---
+
+@rem
+@rem Copyright 2015 the original author or authors.
+@rem
+@rem Licensed under the Apache License, Version 2.0 (the "License");
+@rem you may not use this file except in compliance with the License.
+@rem You may obtain a copy of the License at
+@rem
+@rem      https://www.apache.org/licenses/LICENSE-2.0
+@rem
+@rem Unless required by applicable law or agreed to in writing, software
+@rem distributed under the License is distributed on an "AS IS" BASIS,
+@rem WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+@rem See the License for the specific language governing permissions and
+@rem limitations under the License.
+@rem
+
+@if "%DEBUG%" == "" @echo off
+@rem ##########################################################################
+@rem
+@rem  Gradle startup script for Windows
+@rem
+@rem ##########################################################################
+
+@rem Set local scope for the variables with windows NT shell
+if "%OS%"=="Windows_NT" setlocal
+
+set DIRNAME=%~dp0
+if "%DIRNAME%" == "" set DIRNAME=.
+set APP_BASE_NAME=%~n0
+set APP_HOME=%DIRNAME%
+
+@rem Resolve any "." and ".." in APP_HOME to make it shorter.
+for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
+
+@rem Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
+set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m"
+
+@rem Find java.exe
+if defined JAVA_HOME goto findJavaFromJavaHome
+
+set JAVA_EXE=java.exe
+%JAVA_EXE% -version >NUL 2>&1
+if "%ERRORLEVEL%" == "0" goto execute
+
+echo.
+echo ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+echo.
+echo Please set the JAVA_HOME variable in your environment to match the
+echo location of your Java installation.
+
+goto fail
+
+:findJavaFromJavaHome
+set JAVA_HOME=%JAVA_HOME:"=%
+set JAVA_EXE=%JAVA_HOME%/bin/java.exe
+
+if exist "%JAVA_EXE%" goto execute
+
+echo.
+echo ERROR: JAVA_HOME is set to an invalid directory: %JAVA_HOME%
+echo.
+echo Please set the JAVA_HOME variable in your environment to match the
+echo location of your Java installation.
+
+goto fail
+
+:execute
+@rem Setup the command line
+
+set CLASSPATH=%APP_HOME%\gradle\wrapper\gradle-wrapper.jar
+
+
+@rem Execute Gradle
+"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" org.gradle.wrapper.GradleWrapperMain %*
+
+:end
+@rem End local scope for the variables with windows NT shell
+if "%ERRORLEVEL%"=="0" goto mainEnd
+
+:fail
+rem Set variable GRADLE_EXIT_CONSOLE if you need the _script_ return code instead of
+rem the _cmd.exe /c_ return code!
+if  not "" == "%GRADLE_EXIT_CONSOLE%" exit 1
+exit /b 1
+
+:mainEnd
+if "%OS%"=="Windows_NT" endlocal
+
+:omega
+
+
+--- END OF FILE | Relative Path: deploy\NCNN\Android\gradlew.bat ---
+
+--- START OF FILE | Relative Path: deploy\NCNN\Android\local.properties ---
+
+## This file must *NOT* be checked into Version Control Systems,
+# as it contains information specific to your local configuration.
+#
+# Location of the SDK. This is only used by Gradle.
+# For customization when using a Version Control System, please read the
+# header note.
+#Sat Apr 29 05:42:51 CST 2023
+cmake.dir=/home/ubuntu/Android/Sdk/cmake/3.10.2.4988404
+sdk.dir=/home/ubuntu/Android/Sdk
+
+
+--- END OF FILE | Relative Path: deploy\NCNN\Android\local.properties ---
+
+--- START OF FILE | Relative Path: deploy\NCNN\Android\README.md ---
+
+# ncnn-android-yolov6
+
+The YOLOv6 object detection demo of `Android`.
+You can directly download apk file from [Android Demo here](https://github.com/meituan/YOLOv6/releases/download/0.4.0/yolov6-android-demo.apk), many thanks to [triple Mu](https://github.com/triple-Mu).
+
+This is a sample ncnn android project, it depends on ncnn library and opencv
+
+- [ncnn](https://github.com/Tencent/ncnn)
+
+- [opencv-mobile](https://github.com/nihui/opencv-mobile)
+
+
+## How to build and run
+### step1
+
+* Download [ncnn-YYYYMMDD-android-vulkan.zip](https://github.com/Tencent/ncnn/releases) or build ncnn for android yourself
+* Extract `ncnn-YYYYMMDD-android-vulkan.zip` into `app/src/main/jni` and change the `ncnn_DIR` path to yours in `app/src/main/jni/CMakeLists.txt`
+
+### step2
+
+* Download [opencv-mobile-XYZ-android.zip](https://github.com/nihui/opencv-mobile)
+* Extract `opencv-mobile-XYZ-android.zip` into `app/src/main/jni` and change the `OpenCV_DIR` path to yours in `app/src/main/jni/CMakeLists.txt`
+
+### step3
+* download [AndroidAssets.zip
+](https://github.com/meituan/YOLOv6/releases/download/0.4.0/AndroidAssets.zip)
+* Unzip `AndroidAssets.zip`, you will get a directory named as `assets`, move it
+into `app/src/`.
+
+### step4
+* Open this project with Android Studio, build it and enjoy!
+
+## some notes
+* Android ndk camera is used for best efficiency
+* Crash may happen on very old devices for lacking HAL3 camera interface
+* All models are manually modified to accept dynamic input shape
+* Most small models run slower on GPU than on CPU, this is common
+* FPS may be lower in dark environment because of longer camera exposure time
+
+## Reference：
+- [ncnn-android-nanodet](https://github.com/nihui/ncnn-android-nanodet)
+- [ncnn](https://github.com/Tencent/ncnn)
+
+
+--- END OF FILE | Relative Path: deploy\NCNN\Android\README.md ---
+
+--- START OF FILE | Relative Path: deploy\NCNN\Android\settings.gradle ---
+
+include ':app'
+
+
+--- END OF FILE | Relative Path: deploy\NCNN\Android\settings.gradle ---
+
+--- START OF FILE | Relative Path: deploy\NCNN\Android\app\build.gradle ---
+
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 24
+
+    defaultConfig {
+        applicationId "com.tencent.yolov6ncnn"
+        archivesBaseName = "$applicationId"
+
+        minSdkVersion 24
+    }
+
+    externalNativeBuild {
+        cmake {
+            version "3.10.2"
+            path file('src/main/jni/CMakeLists.txt')
+        }
+    }
+
+    dependencies {
+        implementation 'com.android.support:support-v4:24.0.0'
+    }
+    ndkVersion '24.0.8215888'
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    namespace 'com.tencent.yolov6ncnn'
+}
+
+
+--- END OF FILE | Relative Path: deploy\NCNN\Android\app\build.gradle ---
+
+--- START OF FILE | Relative Path: deploy\NCNN\Android\app\src\main\AndroidManifest.xml ---
+
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="1"
+      android:versionName="1.1">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera2.full" />
+
+    <application android:label="@string/app_name">
+        <activity android:name="MainActivity"
+                  android:label="@string/app_name"
+                  android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+
+
+--- END OF FILE | Relative Path: deploy\NCNN\Android\app\src\main\AndroidManifest.xml ---
+
